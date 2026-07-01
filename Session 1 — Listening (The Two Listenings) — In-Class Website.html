@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen · Reflect · Intervene · In-Class Exercises</title>
+<style>
+  :root{ --blue:#2e75b6; --navy:#1f3864; --ink:#1a1a1a; --grey:#5b6470; --line:#dfe3e8;
+         --ok:#1f8a4c; --okbg:#e7f5ec; --no:#b8860b; --nobg:#fff8e1; --card:#ffffff; --bg:#f3f5f8; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header{background:var(--navy);color:#fff;padding:22px 26px}
+  header h1{margin:0;font-size:20px;font-weight:700}
+  header p{margin:4px 0 0;font-size:13px;color:#c9d6ea}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 22px 0;background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+  .tab{padding:9px 14px;border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;background:#e7ebf1;cursor:pointer;font-size:13px;font-weight:600;color:var(--grey)}
+  .tab.active{background:var(--card);color:var(--navy);box-shadow:0 -2px 0 var(--blue) inset}
+  main{max-width:920px;margin:0 auto;padding:20px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+  .intro h2{margin:0 0 8px;font-size:16px;color:var(--navy)}
+  .intro p{margin:0 0 8px;font-size:14px;color:#33383f}
+  .player-wrap{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin-bottom:8px}
+  .player-wrap iframe{width:100%;height:100%;border:0;display:block}
+  .novid{background:#eef1f5;border:1px dashed #b9c2cf;border-radius:12px;padding:18px;font-size:13px;color:var(--grey);text-align:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .card h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+  .play{display:inline-flex;align-items:center;gap:7px;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;margin:6px 8px 10px 0}
+  .play:hover{background:#255f96}
+  .yt{display:inline-flex;align-items:center;gap:5px;background:var(--blue);color:#fff;border:1.5px solid var(--blue);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600;text-decoration:none;margin:2px 0 10px}
+  .yt:hover{background:#255f96}
+  .seg{font-size:13px;color:var(--navy);font-weight:600;margin:8px 0 2px}
+  .yt .stop{color:#d6e4f5;font-weight:500}
+  .vidnote{margin:8px 0 0;font-size:13px;color:#8a5a00;background:#fff8e6;border:1px solid #f0e2b6;border-radius:8px;padding:9px 12px;display:none}
+  .vidnote.show{display:block}
+  .vidnote a{color:var(--blue);font-weight:600}
+  .play .ls{font-size:11px;opacity:.85;font-weight:500}
+  details.tr{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  details.tr summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:var(--grey);background:#f6f8fb;user-select:none}
+  .turn{padding:4px 12px;font-size:13.5px}
+  .turn .ln{color:var(--grey);font-weight:700;font-size:11px;margin-right:4px}
+  .turn .sp{font-weight:700}
+  .sp.T{color:var(--blue)} .sp.A{color:#7030a0}
+  .qblock + .qblock{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .q{font-weight:600;font-size:14.5px;margin:6px 0 10px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;font-size:14px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--blue);background:#f3f8fd}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.wrong{border-color:var(--no);background:var(--nobg)}
+  .opt .mark{float:right;font-weight:700}
+  .opt.correct .mark{color:var(--ok)} .opt.wrong .mark{color:var(--no)}
+  .reveal{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .reveal.show{display:block}
+  .reveal .tech{font-size:14px;margin:0 0 6px}
+  .reveal .tech b{color:var(--blue)}
+  .reveal .why{font-size:13.5px;color:#33383f;margin:0}
+  .bridge{margin-top:10px;background:#eaf1fb;border-left:5px solid var(--blue);border-radius:4px;padding:9px 12px;font-size:13px;color:var(--navy);font-style:italic}
+  .topbar{max-width:920px;margin:0 auto;padding:6px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .progress{font-size:12px;color:var(--grey)}
+  .reset{background:#eef1f5;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  .reset:hover{background:#e2e8f0}
+  .config-note{font-size:12px;color:var(--grey);background:#fff8e6;border:1px solid #f0e2b6;border-radius:8px;padding:8px 12px;margin-bottom:14px}
+  .howto{font-size:13px;color:#33383f;background:#eef4fb;border:1px solid #d4e2f2;border-radius:10px;padding:11px 14px;margin-bottom:12px}
+  .fullvid{margin:0 0 16px}
+  .prevideo{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--navy);background:#eaf1fb;border-left:5px solid var(--blue);border-radius:4px;padding:10px 13px}
+  .prevideo a{color:var(--blue)}
+  footer{max-width:920px;margin:0 auto;padding:14px 20px 44px;color:var(--grey);font-size:12px}
+  footer .refs-h{font-weight:700;color:var(--navy);font-size:13px;margin:0 0 8px;border-top:1px solid var(--line);padding-top:14px}
+  footer .ref{margin:0 0 7px;padding-left:22px;text-indent:-22px;line-height:1.45;color:#444}
+  footer .note{margin-top:12px;font-size:11px;color:var(--grey)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Session 1: The Two Listenings</h1>
+  <p>For each excerpt, open the clip on YouTube at the listed timestamp, then answer. Video: Weinberg / “Jacob” (NPD consultation).</p>
+</header>
+
+<!-- ============================================================= -->
+<!--  ▼▼▼  EDIT HERE: paste your YouTube link and segment times  ▼▼▼ -->
+<!--  This file covers S1 only.                         -->
+<!--  - youtubeId: the part after "v=" in a YouTube URL, or the     -->
+<!--    short youtu.be/<ID>. Example https://youtu.be/AbC123xyz     -->
+<!--    => youtubeId: "AbC123xyz"                                   -->
+<!--  - TIMES: [startSeconds, endSeconds] for each excerpt.         -->
+<!--    Leave null to just load the whole video at the start.       -->
+<!-- ============================================================= -->
+<script>
+const VIDEO_CONFIG = {
+  "npd": { youtubeId: "JWd-HZiw80U" }   // Weinberg / “Jacob” (NPD consultation)
+};
+// [startSeconds, endSeconds] per excerpt for this session.
+const TIMES = {
+  "S1-1": [38, 190],
+  "S1-2": [158, 272],
+  "S1-3": [208, 310],
+  "S1-4": [1225, 1310],
+  "S1-5": [1271, 1341],
+  "S1-6": [1450, 1567]
+};
+// ▲▲▲  END EDIT REGION  ▲▲▲
+</script>
+
+<div class="tabs" id="tabs" style="display:none"></div>
+<div class="topbar"><span class="progress" id="progress"></span><button class="reset" onclick="resetAnswers()">↺ Reset answers</button></div>
+<main id="main"></main>
+<footer><div class="refs-h">References</div><div class="ref">Cabaniss, D. L., Cherry, S., Douglas, C. J., &amp; Schwartz, A. R. (2017). <i>Psychodynamic Psychotherapy: A Clinical Manual</i> (2nd ed.). Wiley-Blackwell. (Ch. 16, “Learning to Listen”.)</div><div class="ref">The PD Project. (n.d.). <i>NPD Therapy in Action: Consult with Dr. Igor Weinberg &amp; Jacob (NPD dx)</i> [Video]. YouTube. https://www.youtube.com/watch?v=JWd-HZiw80U</div><div class="note">The “Open on YouTube” links require an internet connection.</div></footer>
+
+<script>
+const MODEL = [{"abbr":"S1","source":"npd","title":"Session 1: The Two Listenings","subtitle":"A listening exercise: NPD consultation (Weinberg & “Jacob”), anchored on Cabaniss, “Learning to Listen” (Ch. 16)","prevideo":"https://www.youtube.com/watch?v=GraUOdCh7BI","references":["Cabaniss, D. L., Cherry, S., Douglas, C. J., & Schwartz, A. R. (2017). *Psychodynamic Psychotherapy: A Clinical Manual* (2nd ed.). Wiley-Blackwell. (Ch. 16, “Learning to Listen”.)","The PD Project. (n.d.). *NPD Therapy in Action: Consult with Dr. Igor Weinberg & Jacob (NPD dx)* [Video]. YouTube. https://www.youtube.com/watch?v=JWd-HZiw80U"],"intro":["In this first session, I hope to introduce a new way of listening. The first two years of psychiatry residency are typically devoted to developing diagnostic listening: the ability to gather history, recognize and engage with illness scripts, and build a picture that allows one to formulate a diagnosis based on the clustering of symptoms across time. By the end of these two years, the resident has become an expert diagnostician and treatment planner.","In the vignettes that follow, drawn from a freely available YouTube video, I hope to introduce a second mode of listening: dynamic listening, which is characterized by a stance of sustained not-knowing that listens for affect, theme, and the patient’s own perspective rather than for a diagnosis. This mode is organized around taking the patient’s perspective and learning to slow the interview down, waiting patiently to hear and make use of the words, terms, and ideas the patient brings forward. This form of listening remains open to correction and is organized around a genuine attempt to take the patient’s perspective seriously. Freud opened up a new world of inquiry into an unconscious mind, one that, much like the discovery of linear perspective during the Renaissance, had long been wondered about and speculated upon, but never engaged with in a methodical, clinical manner before his decision to listen to patients and to hear that they might be communicating information on a different register.","Cabaniss, in Psychodynamic Psychotherapy: A Clinical Manual, offers in Chapter 16 three “hooks” for approaching listening. The first is ambient listening, which allows the words to wash over the listener and attempts to take in all the information. The next two forms of listening exist along a continuum, as the therapist filters out information that seems extraneous and begins to focus on particular elements, themes, affect, object relations, or sense of self, to name a few.","Instructions: Please watch the YouTube clips linked below; clicking each link will take you directly to the YouTube site, as the videos cannot be embedded here. Timestamps are provided to indicate which portion of the video to review; after watching, select the best answer. The suggested answers reflect one reasonable understanding of what is happening, they are not the capital-T truth. Any of the material in this series could be understood from a different vantage point, and this will be especially true as we incorporate therapy videos from different modalities of psychotherapy to illustrate more general psychodynamic concepts."],"speakers":{"T":"THERAPIST","P":"JACOB"},"excerpts":[{"n":1,"lines":"Lines 7–13","start":7,"vsrc":null,"turns":[["T","Mhm. So you’re really on a mission"],["P","more. Yeah. It feels like a crusade sometimes."],["T","Say more about that."],["P","Uh I get very frustrated with a lot of um people… my pathology feels like one of the only real things about me… and so that can become part of my identity and sometimes I find myself trying to lean into that in order to like maintain a sense of like oh this is who I am."],["T","So it’s like a blessing and a curse. This is something that you know about yourself but it’s also something you’re trying to keep in check"],["P","more or less. I mean, obviously there’s a lot of cons when it comes to like loneliness and emotional dysregulation, self-esteem fluctuations, but… it does make me feel unique…"],["T","Can you say more about the about the unique part? What’s unique about that?"]],"speakers":{"T":"THERAPIST","P":"JACOB"},"technique":"Ambient, open listening at the opening, staying with the patient’s own language.","why":"At the start of a session you don’t yet know what the themes will be, so you listen widely and let the patient lead. The therapist does not steer toward a diagnosis; he picks up Jacob’s own word, “crusade” “mission”, and asks him to expand (“Say more about that”). The reflective statement (“a blessing and a curse… something you’re trying to keep in check”) is in the service of listening: it hands the patient’s words back so he keeps going. This is dynamic listening in its most open register.","bridge":"","options":["Ambient, open listening, following the patient’s own words","A transference interpretation","Confronting a defense","Diagnostic history-taking"],"correctIndex":0,"q2":{"stem":"In this excerpt, about what share of the time is the therapist listening versus speaking? (listening / speaking)","options":["100 / 0","80 / 20","50 / 50","75 / 25"],"correctIndex":1,"label":"≈ 80 / 20, far more listening than speaking.","rationale":"Across these turns the therapist says very little, a brief reflective line and two short open questions (“Say more about that” “What’s unique about that?”), while the patient does the great majority of the talking, roughly 80/20. That balance is the teaching point: dynamic work is less “talk therapy” than “listening therapy.” The therapist’s few words mostly hand the floor back to the patient rather than fill the space."},"vid":"JWd-HZiw80U"},{"n":2,"lines":"Lines 15–17","start":15,"vsrc":null,"turns":[["T","What do you enjoy about it?"],["P","I don’t know. It’s just that I like… I guess I like feeling powerful in control like people can’t affect me. I used to always take so much pride in like the callousness that I had…"],["T","you said something about taking pride in being callous, and I’m curious, how did it become this way that you started taking pride in that?"]],"speakers":{"T":"THERAPIST","P":"JACOB"},"technique":"Filtered → focused listening, a word stands out and the therapist follows it.","why":"Out of the stream, one thing catches: “callousness” “pride.” The therapist marks it and turns back toward it (“you said something about taking pride in being callous… how did it become this way?”). This is the move from ambient to focused listening, the close-up after the wide shot, and it is dynamic rather than diagnostic: he is not filling in a symptom checklist, he is following an affectively loaded thread toward its origins.","bridge":"","options":["Ambient listening with no particular focus","Filtered → focused listening, following a salient thread","A supplying (supportive) intervention","Offering reassurance"],"correctIndex":1,"vid":"JWd-HZiw80U"},{"n":3,"lines":"Lines 17–20","start":17,"vsrc":null,"turns":[["T","you said something about taking pride in being callous, and I’m curious, how did it become this way that you started taking pride in that?"],["P","So, one of my earliest… memory of me having any sort of thing that might be related to how I ended up developing was being at a funeral. I’m thinking like everybody else was like either faking or being dramatic when it came to like them expressing their grief."],["T","Mhm."],["P","Um or they thought that they were doing it because they had to or something. Um, and you know, eventually like I was like, hm, maybe it’s actually me that’s a little off here…"]],"speakers":{"T":"THERAPIST","P":"JACOB"},"technique":"Diagnostic and dynamic listening at once, history that is also a dynamic seed.","why":"Jacob gives a piece of history (the funeral, his reaction to others’ grief). Heard diagnostically, it is data about onset and traits. Heard dynamically, it is the seed of a theme, the early conviction that feeling is fake or pathetic, and the dawning “maybe it’s me that’s off.” Good listening holds both at once: take the history, and register the emerging organizing fantasy without yet interpreting it.","bridge":"","options":["Pure history-gathering only","Interpreting the transference","Diagnostic and dynamic listening held together","Following the moment’s affect"],"correctIndex":2,"vid":"JWd-HZiw80U"},{"n":4,"lines":"Lines 123–127","start":123,"vsrc":null,"turns":[["T","…was there anybody that cared about you when you were growing up?"],["P","I’m not sure there’s anybody even cares about me now. The idea of uh yeah, I don’t know. I can’t think of anybody."],["T","That’s really lonely"],["P","I suppose."],["T","Yeah."]],"speakers":{"T":"THERAPIST","P":"JACOB"},"technique":"Listening for affect, and naming it.","why":"Cabaniss’s dynamic principle of listening for the feeling, not just the content, is on display. Underneath a flat report (“I can’t think of anybody”) the therapist hears the affect and names it simply: “That’s really lonely.” Note he does not over-talk it; the brief naming, then silence (“Yeah”), keeps the channel open so the feeling can surface at the patient’s pace.","bridge":"","options":["Listening to the nonverbal channel","Filtered → focused listening for a theme","Clarifying a pattern across sessions","Listening for affect, and naming it"],"correctIndex":3,"vid":"JWd-HZiw80U"},{"n":5,"lines":"Lines 129–131","start":129,"vsrc":null,"turns":[["T","you looked sad for a second when you"],["P","maybe just pensive rather than sad."],["T","It’s… “sad” is a strong word. What was on your mind in that moment?"]],"speakers":{"T":"THERAPIST","P":"JACOB"},"technique":"Listening to the nonverbal channel, then checking the patient’s perspective.","why":"Here the therapist is listening with his eyes: he registers a flicker of affect (“you looked sad for a second”). When the patient corrects him (“pensive, not sad”), the therapist doesn’t insist, he holds his read lightly and hands the authority back (“What was on your mind in that moment?”). This is the stance of sustained not-knowing: the patient is the expert on his own experience, and listening means following him there rather than imposing the label.","bridge":"","options":["Listening to the nonverbal channel, then deferring to the patient","Insisting on his own read of the affect","Ambient listening","Making an interpretation"],"correctIndex":0,"vid":"JWd-HZiw80U"},{"n":6,"lines":"Lines 155–157","start":155,"vsrc":null,"turns":[["T","There is something very scary for you about this. What’s scary about it?"],["P","I don’t know if fear is the right thing, but I don’t know. It’s just not um I guess I don’t see the point in it."],["T","It may seem pointless if… the only thing that comes to mind about other people that they want to exploit you and take advantage of you. But if they want maybe to comfort you and understand you, it may be a different experience."]],"speakers":{"T":"THERAPIST","P":"JACOB"},"technique":"Listening for what is warded off, and tolerating not-knowing.","why":"The therapist hears something the patient cannot quite name and offers a word for it (“scary”), then immediately opens it as a question (“What’s scary about it?”) rather than asserting. When the patient demurs (“I don’t know if fear is the right thing”), the therapist stays open and offers an alternative frame to listen against. He is listening past the manifest content (“I don’t see the point”) for the avoided possibility, that other people might comfort rather than exploit.","bridge":"","options":["Diagnostic listening for symptoms","Listening for what’s warded off; holding not-knowing","Listening for affect already on the surface","Confronting resistance"],"correctIndex":1,"vid":"JWd-HZiw80U"}],"srcTitle":"NPD Therapy in Action | Consult w/ Dr. Igor Weinberg & Jacob (NPD dx)","prevideoTitle":"Session - 1 - Psychoanalytic Listening","videos":[{"id":"JWd-HZiw80U","title":"NPD Therapy in Action | Consult w/ Dr. Igor Weinberg & Jacob (NPD dx)"}]}];
+let current = 0;
+const answered = {};     // track answered questions for progress
+
+function segLabel(key, ex){
+  const t = TIMES[key];
+  const time = Array.isArray(t) ? ('  ·  '+fmt(t[0])+'–'+fmt(t[1])) : '';
+  return '<div class="seg">▶ Video segment · '+esc(ex.lines)+time+'</div>';
+}
+function ytLinkFor(ex, key){
+  const id = ex.vid || "";
+  if(!id) return "";
+  const t = TIMES[key];
+  const start = Array.isArray(t) ? Math.max(0, Math.floor(t[0])) : 0;
+  const url = "https://www.youtube.com/watch?v="+id+"&t="+start+"s";
+  const label = Array.isArray(t)
+    ? ('Open on YouTube at '+fmt(t[0])+' <span class="stop">(stop ~'+fmt(t[1])+')</span>')
+    : 'Open on YouTube';
+  return '<a class="yt" href="'+url+'" target="_blank" rel="noopener">'+label+'</a>';
+}
+
+function renderTabs(){
+  const t = document.getElementById("tabs");
+  t.innerHTML = MODEL.map((s,i)=>'<div class="tab'+(i===current?' active':'')+'" onclick="selectTab('+i+')">'+s.abbr+' · '+tabName(s)+'</div>').join("");
+}
+function tabName(s){ return s.title.replace(/^Session \d+[:\-] /,''); }
+
+function selectTab(i){ current=i; renderTabs(); renderMain(); updateProgress(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+function renderMain(){
+  const s = MODEL[current];
+  const vids = s.videos || [];
+  let h = '';
+  const prevideoHtml = s.prevideo ? '<p class="prevideo">You can learn more about this topic by following this YouTube link: <a href="'+s.prevideo+'" target="_blank" rel="noopener">'+esc(s.prevideoTitle||"watch on YouTube")+'</a></p>' : '';
+  const linkify = t => t.replace(/Psychodynamic Psychotherapy: A Clinical Manual/g, '<a href="https://deborahcabaniss.com/books" target="_blank" rel="noopener">Psychodynamic Psychotherapy: A Clinical Manual</a>');
+  h += '<div class="intro"><h2>'+esc(s.title)+'</h2><p style="color:#5b6470;font-style:italic;margin-bottom:10px">'+esc(s.subtitle)+'</p>'+ s.intro.map(p=>'<p>'+linkify(esc(p))+'</p>').join('') + prevideoHtml +'</div>';
+  if(!vids.length){ h += '<div class="config-note"><b>No video linked for this session yet.</b> The questions work without it; the “Open on YouTube” links need the video ID.</div>'; }
+  h += '<div class="howto">Each excerpt below lists its <b>line range</b> and <b>video timestamp</b>. Click <b>Open on YouTube</b> to jump straight to that moment in a new tab, then answer the question(s).</div>';
+  vids.forEach(v => { h += '<div class="fullvid"><a class="yt" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">▶ Watch the full video on YouTube'+(v.title?': '+esc(v.title):'')+'</a></div>'; });
+  h += s.excerpts.map(ex=>card(s,ex)).join('');
+  document.getElementById("main").innerHTML = h;
+}
+
+function card(s, ex){
+  const key = s.abbr+'-'+ex.n;
+  const turns = ex.turns.map((tn,idx)=>{
+    const code = tn[0], txt = tn[1]; const name = s.speakers[code];
+    return '<div class="turn"><span class="sp '+code+'">'+esc(name)+':</span> '+esc(txt)+'</div>';
+  }).join('');
+  let blocks = qblock(key, 'a', (s.qStem || 'What is the therapist primarily doing here?'), ex.options, ex.correctIndex,
+                      ex.technique, ex.why, ex.bridge, true);
+  if(ex.q2){ blocks += qblock(key, 'b', ex.q2.stem, ex.q2.options, ex.q2.correctIndex,
+                              ex.q2.label || '', ex.q2.rationale, '', false); }
+  return '<div class="card" id="card-'+key+'">'
+    + '<h3>Excerpt '+ex.n+' · '+esc(ex.lines)+'</h3>'
+    + segLabel(key, ex)
+    + ytLinkFor(ex, key)
+    + '<details class="tr"><summary>Show transcript</summary>'+turns+'</details>'
+    + blocks
+    + '</div>';
+}
+
+function qblock(key, qid, stem, options, correct, techLabel, why, bridge, counts){
+  const opts = options.map((o,oi)=>'<button class="opt" onclick="choose(this,'+oi+','+correct+',\''+key+'\',\''+qid+'\','+(counts?'true':'false')+')"><span class="txt">'+esc(o)+'</span><span class="mark"></span></button>').join('');
+  const tech = techLabel ? '<p class="tech"><b>Answer:</b> '+esc(techLabel)+'</p>' : '';
+  const bridgeHtml = bridge ? '<div class="bridge">'+esc(bridge)+'</div>' : '';
+  return '<div class="qblock">'
+    + '<div class="q">'+esc(stem)+'</div>'
+    + '<div class="opts">'+opts+'</div>'
+    + '<div class="reveal" id="reveal-'+key+'-'+qid+'">'+tech+'<p class="why">'+esc(why)+'</p>'+bridgeHtml+'</div>'
+    + '</div>';
+}
+
+function choose(btn, chosen, correct, key, qid, counts){
+  const block = btn.closest('.qblock');
+  block.querySelectorAll('.opt').forEach((b,idx)=>{ b.disabled=true;
+    if(idx===correct){ b.classList.add('correct'); b.querySelector('.mark').textContent='✓'; }
+    else if(idx===chosen){ b.classList.add('wrong'); b.querySelector('.mark').textContent='✗'; }
+  });
+  document.getElementById('reveal-'+key+'-'+qid).classList.add('show');
+  if(counts){ answered[key]=true; updateProgress(); }
+}
+
+function resetAnswers(){
+  const s=MODEL[current];
+  s.excerpts.forEach(ex=>delete answered[s.abbr+'-'+ex.n]);
+  renderMain(); updateProgress();
+}
+
+function updateProgress(){
+  const s=MODEL[current];
+  const done=s.excerpts.filter(ex=>answered[s.abbr+'-'+ex.n]).length;
+  document.getElementById('progress').textContent = s.abbr+': '+done+' of '+s.excerpts.length+' answered';
+}
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+renderTabs(); renderMain(); updateProgress();
+</script>
+</body>
+</html>
